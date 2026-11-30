@@ -1,25 +1,36 @@
-# Enigma ETP server installation
+# Enigma ETP — установочные сборки
 
-For the signed and notarized Apple Silicon WgTunnel client, see [MACOS.md](MACOS.md). For the Keenetic client, see [KEENETIC.md](KEENETIC.md).
+В текущей ветке находятся актуальные сборки. Исходники хранятся в приватном репозитории.
 
-Current server core: 1.1.11. This public repository contains compiled installation binaries and installation scripts only; server source is kept private. No live tokens, certificates or profiles are included.
+| Компонент | Актуальная публикация |
+|---|---|
+| Сервер, stable | 1.1.12 — `release.json` |
+| Сервер, beta | 1.1.13 — `release-beta.json` |
+| Keenetic, stable/beta | 1.1.30 — [инструкция](KEENETIC.md) |
+| Keenetic, проверка чистой установки | [1.1.31, ZIP для Mac](Enigma-ETP-Keenetic-1.1.31-manual-mac.zip), отдельная ручная сборка |
+| Android, stable | 2.1.4 — `android-release.json` |
+| macOS, Apple Silicon | 0.31.16 — [инструкция](MACOS.md) |
 
-Version 1.1.11 adds aggregate DNS lookup latency, total outbound TCP dial time, and UDP association destination-limit drops to the server diagnostics. The optional UDP/8443 listener from 1.1.10 remains available. ETP/1, profile format, keys and certificates are unchanged; existing Android and macOS clients remain compatible.
+## Сервер: ручная установка стабильной версии
 
-Download the three `etp-turnkey-1.1.11.part-*` files in order and reconstruct the archive:
+Скачайте `etp-turnkey-1.1.12.part-aa` и `etp-turnkey-1.1.12.part-ab` в одну папку. На VPS выполните:
 
 ```sh
-cat etp-turnkey-1.1.11.part-{aa,ab,ac} > etp-turnkey-1.1.11.tar.gz
-echo "4dabbf9b8c69ac44595aba5040ca9d7460b9cae8d9edb07df2beb60a97ca3352  etp-turnkey-1.1.11.tar.gz" | sha256sum -c -
-tar -xzf etp-turnkey-1.1.11.tar.gz
+cat etp-turnkey-1.1.12.part-aa etp-turnkey-1.1.12.part-ab > etp-turnkey-1.1.12.tar.gz
+echo "6703d3f8fea91fd70928c5ae429d49c1151c0090401148637b8e9a36cf9124eb  etp-turnkey-1.1.12.tar.gz" | sha256sum -c -
+tar -xzf etp-turnkey-1.1.12.tar.gz
 cd turnkey
 sha256sum -c MANIFEST.sha256
 ```
 
-To update an existing installation while preserving tokens, certificates, profiles and settings:
+Новая установка: `sudo bash ./install.sh`.
+Обновление существующего сервера: `sudo bash ./upgrade.sh` — с сохранением ключей, сертификатов и профилей.
 
-```sh
-sudo bash ./upgrade.sh
-```
+## Сервер: beta
 
-The upgrade checks for an existing native profile registry, backs up both ETP and Edge binaries and the server environment file, checks both services, and restores the previous state if the health check fails. It also installs `enigma-etp-metrics.service`; logs are at `/var/log/enigma-etp/`. Existing tokens and certificates are untouched. Open UDP/8443 in any provider firewall before using Keenetic 1.1.12. The package includes Linux amd64 and arm64 binaries; previous archives remain available for rollback.
+Установленные клиенты получают список частей из `release-beta.json`.
+Для ручной сборки используйте четыре файла `etp-turnkey-1.1.13.part-aa`, `part-ab`, `part-ac`, `part-ad` в этом порядке.
+SHA-256 объединённого архива: `01d85f5ac07168f2ccdb385fd47d9228224d372ff2ae7a9a37a156f7adb3a030`.
+Выпуск остаётся в beta.
+
+Манифест `udp-diagnostics-release.json` и связанный с ним отдельный диагностический пакет сохранены.

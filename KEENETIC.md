@@ -1,11 +1,31 @@
-# Enigma ETP for Keenetic
+# Enigma ETP для Keenetic
 
-Current Keenetic client: **1.1.17**. This public repository contains the compiled ARM64/MT7621 installer and `keenetic-release.json`; source is kept in the private core repository. No profile links, tokens or certificates are included.
+Стабильная версия и текущая beta: **1.1.30**.
+Поддерживаются ARM64 и MT7621/MIPSLE с Entware.
 
-Version 1.1.17 adds aggregate session-opening latency, TLS/TCP slot-wait time, and host-wide UDP buffer error counters to the six-hour UTC diagnostic journal. The progress bar and routing controls from 1.1.16 remain unchanged. Profiles and keys are unchanged.
+## Штатное обновление
 
-From client 1.1.3 onward, use **Enigma ETP → Settings → Check for update** in the Keenetic web interface. The updater fetches the latest full package, verifies its SHA-256, saves a backup and attempts rollback if installation or service checks fail. Updates may skip intermediate versions.
+Откройте «Интернет → Другие подключения → Enigma ETP → Настройки → Проверить обновление».
+Манифесты: `keenetic-release.json` и `keenetic-beta-release.json`.
+Архив проверяется по SHA-256; обновление может пропускать промежуточные версии.
 
-For a manual installation or upgrade, download `Enigma-ETP-Keenetic-1.1.17-arm64-mt7621.zip`, verify its SHA-256, unpack it on the router's OPKG volume and run `./Enigma-ETP-Keenetic/install.sh install`. Existing profiles, Web API token and routes are preserved.
+## Ручная установка
 
-SHA-256: `97d2895ff6edccdd79a340f85dc6580ce231583b26f9be04cdb0d2be293452a4`
+[ZIP 1.1.30 для распаковки на Mac](Enigma-ETP-Keenetic-1.1.30-manual-mac.zip).
+Распакуйте локально на Mac, скопируйте папку `Enigma-ETP-Keenetic` на OPKG-диск роутера.
+В SSH роутера перейдите в эту папку:
+
+```sh
+/opt/bin/sh ./install.sh install
+```
+
+Для обновления существующей установки используйте `/opt/bin/sh ./install.sh update`.
+Профили, токен Web API и маршруты сохраняются.
+
+## Отдельная сборка для проверки чистой установки
+
+[ZIP 1.1.31 для Mac](Enigma-ETP-Keenetic-1.1.31-manual-mac.zip).
+Добавлены размещение карточки без других VPN-секций и пояснения установки без профиля.
+Туннель ожидает добавления ETP-ссылки через веб-настройки.
+Сборка опубликована отдельно; манифесты stable/beta остаются на 1.1.30.
+Чистую установку на реальном роутере с KeeneticOS 5.1 ещё требуется подтвердить.
