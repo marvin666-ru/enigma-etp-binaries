@@ -4,7 +4,7 @@
 
 | Компонент | Актуальная публикация |
 |---|---|
-| Сервер, stable | 1.1.12 — `release.json` |
+| Сервер, stable | 1.1.14 — `release.json` |
 | Сервер, beta | 1.1.13 — `release-beta.json` |
 | Keenetic, stable/beta | 1.1.30 — [инструкция](KEENETIC.md) |
 | Keenetic, проверка чистой установки | [1.1.31, ZIP для Mac](Enigma-ETP-Keenetic-1.1.31-manual-mac.zip), отдельная ручная сборка |
@@ -13,12 +13,12 @@
 
 ## Сервер: ручная установка стабильной версии
 
-Скачайте `etp-turnkey-1.1.12.part-aa` и `etp-turnkey-1.1.12.part-ab` в одну папку. На VPS выполните:
+Скачайте четыре части `etp-turnkey-1.1.14.part-aa`, `part-ab`, `part-ac`, `part-ad` в одну папку. На VPS выполните:
 
 ```sh
-cat etp-turnkey-1.1.12.part-aa etp-turnkey-1.1.12.part-ab > etp-turnkey-1.1.12.tar.gz
-echo "6703d3f8fea91fd70928c5ae429d49c1151c0090401148637b8e9a36cf9124eb  etp-turnkey-1.1.12.tar.gz" | sha256sum -c -
-tar -xzf etp-turnkey-1.1.12.tar.gz
+cat etp-turnkey-1.1.14.part-aa etp-turnkey-1.1.14.part-ab etp-turnkey-1.1.14.part-ac etp-turnkey-1.1.14.part-ad > etp-turnkey-1.1.14.tar.gz
+echo "c89db396d6e0586473a1a1c0a7007d12e5afd3acdac47c31911609341df55821  etp-turnkey-1.1.14.tar.gz" | sha256sum -c -
+tar -xzf etp-turnkey-1.1.14.tar.gz
 cd turnkey
 sha256sum -c MANIFEST.sha256
 ```
@@ -34,3 +34,7 @@ SHA-256 объединённого архива: `01d85f5ac07168f2ccdb385fd47d92
 Выпуск остаётся в beta.
 
 Манифест `udp-diagnostics-release.json` и связанный с ним отдельный диагностический пакет сохранены.
+
+## UDP-буферы в 1.1.14 stable
+
+Чистая установка и обновление применяют все шесть параметров: `net.core.rmem_default=1048576`, `net.core.rmem_max=7340032`, `net.core.wmem_default=212992`, `net.core.wmem_max=7340032`, `net.ipv4.udp_rmem_min=4096`, `net.ipv4.udp_wmem_min=4096`. Более высокие текущие и сохранённые значения сохраняются. Настройки записываются в `/etc/sysctl.d/99-enigma-etp.conf` и проверяются после применения; ошибки не игнорируются. Основа выпуска — stable 1.1.12, без изменений обработки UDP из beta 1.1.13.
