@@ -6,7 +6,7 @@
 |---|---|
 | Сервер, stable | 1.1.14 — `release.json` |
 | Сервер, beta | 1.1.13 — `release-beta.json` |
-| Keenetic, stable | 1.1.30 — [инструкция](KEENETIC.md) |
+| Keenetic, stable | 1.1.32 — [инструкция](KEENETIC.md) |
 | Keenetic, beta | 1.1.32 — [инструкция](KEENETIC.md) |
 | Keenetic, проверка чистой установки | [1.1.31, ZIP для Mac](Enigma-ETP-Keenetic-1.1.31-manual-mac.zip), отдельная ручная сборка |
 | Android, stable | 2.1.4 — `android-release.json` |
