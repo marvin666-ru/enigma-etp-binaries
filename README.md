@@ -8,9 +8,21 @@
 | Сервер, beta | 1.1.13 — `release-beta.json` |
 | Keenetic, stable | 1.1.32 — [инструкция](KEENETIC.md) |
 | Keenetic, beta | 1.1.32 — [инструкция](KEENETIC.md) |
-| Keenetic, проверка чистой установки | [1.1.31, ZIP для Mac](Enigma-ETP-Keenetic-1.1.31-manual-mac.zip), отдельная ручная сборка |
 | Android, stable | 2.1.4 — `android-release.json` |
 | macOS, Apple Silicon | 0.31.16 — [инструкция](MACOS.md) |
+
+## Keenetic: установка и обновление
+
+Актуальная стабильная версия — **1.1.32**. На роутере должен быть установлен Entware.
+
+Подключитесь к SSH роутера, выполните `exec sh`, затем вставьте команду целиком:
+
+```sh
+mkdir -p /opt/tmp && cd /opt/tmp && wget -O etp-install.sh https://raw.githubusercontent.com/marvin666-ru/enigma-etp-binaries/main/install-keenetic.sh && /opt/bin/sh etp-install.sh
+```
+
+Нужен `wget` с поддержкой HTTPS. Вариант с `curl` и дальнейшая настройка описаны в [инструкции Keenetic](KEENETIC.md).
+Скрипт скачивает сборку, проверяет SHA-256 и запускает установку. При обновлении сохраняются профили, токен Web API и пользовательские маршруты. При чистой установке ETP-ссылка добавляется через веб-интерфейс роутера.
 
 ## Сервер: ручная установка стабильной версии
 
