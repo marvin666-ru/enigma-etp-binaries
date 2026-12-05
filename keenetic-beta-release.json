@@ -1,6 +1,6 @@
 {
-  "version": "1.1.32",
-  "asset": "Enigma-ETP-Keenetic-1.1.32-arm64-mt7621.zip",
-  "sha256": "f264e14aab3100dce01f5932c9ffefa872428765b6117b5c0e2598b331ca0d0b",
+  "version": "1.1.33",
+  "asset": "Enigma-ETP-Keenetic-1.1.33-arm64-mt7621.zip",
+  "sha256": "8c50bda8b3cac16e78762bae0ff2c20d0cec417008c98500c489a1467af9981f",
   "channel": "beta"
 }
