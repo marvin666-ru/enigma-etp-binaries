@@ -7,7 +7,7 @@
 | Сервер, stable | 1.1.14 — `release.json` |
 | Сервер, beta | 1.1.13 — `release-beta.json` |
 | Keenetic, stable | 1.1.32 — [инструкция](KEENETIC.md) |
-| Keenetic, beta | 1.1.34 — [инструкция](KEENETIC.md) |
+| Keenetic, beta | 1.1.35 — [инструкция](KEENETIC.md) |
 | Android, stable | 2.1.4 — `android-release.json` |
 | macOS, Apple Silicon | 0.31.16 — [инструкция](MACOS.md) |
 
