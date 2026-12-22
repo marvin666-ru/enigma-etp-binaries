@@ -5,7 +5,7 @@
 | Компонент | Актуальная публикация |
 |---|---|
 | Сервер, stable | 1.1.14 — `release.json` |
-| Сервер, beta | 1.1.13 — `release-beta.json` |
+| Сервер, beta | 1.1.15 — `release-beta.json` ([изменения](SERVER_1.1.15_BETA.md)) |
 | Keenetic, stable | 1.1.32 — [инструкция](KEENETIC.md) |
 | Keenetic, beta | 1.1.36 — [инструкция](KEENETIC.md) |
 | Android, stable | 2.1.4 — `android-release.json` |
